@@ -8,17 +8,75 @@
   <meta name="apple-mobile-web-app-title" content="キャスト専用ガチャ">
   <title>キャスト専用ガチャ</title>
 
-  <link rel="apple-touch-icon" sizes="180x180" href="./gacha_icon.png">
-  <link rel="icon" type="image/png" href="./gacha_icon.png">
+  <link rel="apple-touch-icon" href="gacha_icon.png">
+  <link rel="icon" type="image/png" href="gacha_icon.png">
+
+  <style>
+    body {
+      margin: 0;
+      background: #05050a;
+      color: #00ffcc;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    img {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: #00ffcc;
+      color: #05050a;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .note {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #88ccdd;
+      line-height: 1.6;
+    }
+  </style>
 
   <script>
     var base = "https://" + "script." + "google" + ".com";
     var path = "/macros/s/AKfycbyg0DPqRM7VKrx6Q7pR4nzzWD-YG4sRdqkHQ1tg_2d6RKyo_NYfSUQXbzeblbf9jx09/exec?page=cast";
-    window.location.replace(base + path);
+    var targetUrl = base + path;
+
+    function goGacha() {
+      window.location.replace(targetUrl);
+    }
+
+    // ホーム画面のアプリとして開かれた場合は即座にガチャへ移動
+    if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
+      goGacha();
+    } else {
+      // 通常ブラウザで開いた場合は、ホーム画面追加できるように4秒後に移動
+      setTimeout(goGacha, 4000);
+    }
   </script>
 </head>
-<body style="background:#05050a; color:#00ffcc; text-align:center; padding-top:40vh; font-family:sans-serif;">
-  起動中...
+<body>
+  <img src="gacha_icon.png" alt="icon">
+  <div style="font-size:18px; font-weight:bold;">キャスト専用ガチャ</div>
+  <button class="btn" onclick="goGacha()">ガチャ画面を開く</button>
+  <div class="note">
+    ※アプリ化する場合は、画面が切り替わる前に<br>
+    下の「共有ボタン」＞「ホーム画面に追加」を押してください
+  </div>
 </body>
 </html>
-
