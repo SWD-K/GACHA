@@ -20,9 +20,46 @@
       height: 100%;
       overflow: hidden;
       background: #05050a;
+      color: #00ffcc;
+      font-family: sans-serif;
+    }
+    #setupView {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    img {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 0 20px rgba(0, 255, 204, 0.4);
+    }
+    .btn {
+      margin-top: 20px;
+      padding: 14px 28px;
+      background: #00ffcc;
+      color: #05050a;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .note {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #88ccdd;
+      line-height: 1.6;
     }
     /* 上部のGoogle警告バーを画面外に押し出して完全に消す */
     #appFrame {
+      display: none;
       position: fixed;
       top: -46px;
       left: 0;
@@ -33,12 +70,34 @@
   </style>
 </head>
 <body>
+  <div id="setupView">
+    <img src="gacha_icon.png" alt="icon">
+    <div style="font-size:18px; font-weight:bold;">キャスト専用ガチャ</div>
+    <button class="btn" onclick="openApp()">ガチャ画面を開く</button>
+    <div class="note">
+      【初回のみ】下の「共有ボタン」＞「ホーム画面に追加」で<br>
+      アプリアイコンとして登録できます
+    </div>
+  </div>
+
   <iframe id="appFrame" allow="clipboard-write"></iframe>
 
   <script>
     var base = "https://" + "script." + "google" + ".com";
     var path = "/macros/s/AKfycbx-8BoYzY8Sea8831Jp4qoBVfP_ZzjygC_lQvhl1wvnqZQFN5DSWOA1lHNp1pDxZ8XL/exec?page=cast";
-    document.getElementById("appFrame").src = base + path;
+    var targetUrl = base + path;
+
+    function openApp() {
+      document.getElementById("setupView").style.display = "none";
+      var frame = document.getElementById("appFrame");
+      frame.src = targetUrl;
+      frame.style.display = "block";
+    }
+
+    // ホーム画面のアイコンから「アプリとして起動」された時は待機画面なしで即開く
+    if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
+      openApp();
+    }
   </script>
 </body>
 </html>
