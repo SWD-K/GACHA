@@ -7,7 +7,7 @@
   "theme_color": "#05050a",
   "icons": [
     {
-      "src": "https://github.io",
+      "src": "gacha_icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }
