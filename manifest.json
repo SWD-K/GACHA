@@ -1,0 +1,15 @@
+{
+  "name": "キャスト専用ガチャ",
+  "short_name": "キャスト専用ガチャ",
+  "start_url": "/GACHA/",
+  "display": "standalone",
+  "background_color": "#05050a",
+  "theme_color": "#05050a",
+  "icons": [
+    {
+      "src": "https://github.io",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
