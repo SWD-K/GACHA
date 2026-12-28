@@ -13,11 +13,17 @@
   <link rel="icon" type="image/png" href="gacha_icon.png">
 
   <style>
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       background: #05050a;
       color: #00ffcc;
       font-family: sans-serif;
+    }
+    #setupView {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -51,29 +57,47 @@
       color: #88ccdd;
       line-height: 1.6;
     }
+    /* 上部のGoogle警告バー（約25px）を画面外に隠す */
+    #appFrame {
+      display: none;
+      position: fixed;
+      top: -25px;
+      left: 0;
+      width: 100%;
+      height: calc(100% + 25px);
+      border: none;
+    }
   </style>
+</head>
+<body>
+  <div id="setupView">
+    <img src="gacha_icon.png" alt="icon">
+    <div style="font-size:18px; font-weight:bold;">キャスト専用ガチャ</div>
+    <button class="btn" onclick="openApp()">ガチャ画面を開く</button>
+    <div class="note">
+      【初回のみ】下の「共有ボタン」＞「ホーム画面に追加」で<br>
+      アプリアイコンとして登録できます
+    </div>
+  </div>
+
+  <iframe id="appFrame" allow="clipboard-write"></iframe>
 
   <script>
     var base = "https://" + "script." + "google" + ".com";
     var path = "/macros/s/AKfycbyDQVHhP4o-L8nRcqYAFHmkAGGBNxZPrAPrhHltILuBYxa8_N9x63lOThVWadfd_jUh/exec?page=cast";
     var targetUrl = base + path;
 
-    function goGacha() {
-      window.location.replace(targetUrl);
+    function openApp() {
+      document.getElementById("setupView").style.display = "none";
+      var frame = document.getElementById("appFrame");
+      frame.src = targetUrl;
+      frame.style.display = "block";
     }
 
+    // ホーム画面のアイコンから起動した時は自動で全画面表示
     if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
-      goGacha();
+      openApp();
     }
   </script>
-</head>
-<body>
-  <img src="gacha_icon.png" alt="icon">
-  <div style="font-size:18px; font-weight:bold;">キャスト専用ガチャ</div>
-  <button class="btn" onclick="goGacha()">ガチャ画面を開く</button>
-  <div class="note">
-    【初回のみ】下の「共有ボタン」＞「ホーム画面に追加」で<br>
-    アプリアイコンとして登録できます
-  </div>
 </body>
 </html>
