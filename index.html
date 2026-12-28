@@ -55,14 +55,13 @@
 
   <script>
     var base = "https://" + "script." + "google" + ".com";
-    var path = "/macros/s/AKfycbyg0DPqRM7VKrx6Q7pR4nzzWD-YG4sRdqkHQ1tg_2d6RKyo_NYfSUQXbzeblbf9jx09/exec?page=cast";
+    var path = "/macros/s/AKfycbyDQVHhP4o-L8nRcqYAFHmkAGGBNxZPrAPrhHltILuBYxa8_N9x63lOThVWadfd_jUh/exec?page=cast";
     var targetUrl = base + path;
 
     function goGacha() {
       window.location.replace(targetUrl);
     }
 
-    // ホーム画面のアイコンから「アプリとして起動」された時だけ即座に移動
     if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
       goGacha();
     }
