@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="https://github.io">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,7 +8,8 @@
   <meta name="apple-mobile-web-app-title" content="キャスト専用ガチャ">
   <title>キャスト専用ガチャ</title>
 
-  <link rel="apple-touch-icon" href="gacha_icon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="gacha_icon.png">
   <link rel="icon" type="image/png" href="gacha_icon.png">
 
   <style>
@@ -63,12 +62,9 @@
       window.location.replace(targetUrl);
     }
 
-    // ホーム画面のアプリとして開かれた場合は即座にガチャへ移動
+    // ホーム画面のアイコンから「アプリとして起動」された時だけ即座に移動
     if (window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches) {
       goGacha();
-    } else {
-      // 通常ブラウザで開いた場合は、ホーム画面追加できるように4秒後に移動
-      setTimeout(goGacha, 4000);
     }
   </script>
 </head>
@@ -77,8 +73,8 @@
   <div style="font-size:18px; font-weight:bold;">キャスト専用ガチャ</div>
   <button class="btn" onclick="goGacha()">ガチャ画面を開く</button>
   <div class="note">
-    ※アプリ化する場合は、画面が切り替わる前に<br>
-    下の「共有ボタン」＞「ホーム画面に追加」を押してください
+    【初回のみ】下の「共有ボタン」＞「ホーム画面に追加」で<br>
+    アプリアイコンとして登録できます
   </div>
 </body>
 </html>
