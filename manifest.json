@@ -1,6 +1,6 @@
 {
-  "name": "キャスト専用ガチャ",
-  "short_name": "キャスト専用ガチャ",
+  "name": "ロボデリオプションガチャ",
+  "short_name": "ロボデリオプションガチャ",
   "start_url": "/GACHA/",
   "display": "standalone",
   "background_color": "#05050a",
